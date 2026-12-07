@@ -1,3 +1,4 @@
+package Strings;
 class BuiltInFunction1 {
     public static void Demo(){
         String str = "Nagaraj";

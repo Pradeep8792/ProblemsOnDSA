@@ -65,6 +65,24 @@ public class SinglyLinkedList {
         }
 
     }
+    void insertAtEnd(Node newNode)
+    {
+        if(this.head==null){
+            // System.out.println(newNode);
+            this.head= newNode;
+            return ;
+        }
+        else
+        {
+            Node currentNode = this.head;
+            while(currentNode.next!=null)
+            {
+                currentNode=currentNode.next;
+            }
+            currentNode.next=newNode;
+        }
+
+    }
 
     void insertAtAnyPosition(int value , int position)
     {
@@ -229,9 +247,6 @@ public class SinglyLinkedList {
 
     boolean isloopPresent()
     {
-       
-        
-       
         if(this.head==null)
         {
             return false;
@@ -259,4 +274,91 @@ public class SinglyLinkedList {
         }
         return isLoop;
     }
+
+    void findMiddleElement()
+    {
+        System.out.println();
+        if(this.head == null)
+        {
+            System.out.println("Empty");
+            return;
+        }
+        if(this.head.next==null)
+        {
+            System.out.println(this.head.data);
+        }
+        Node slow = this.head;
+        Node fast = this.head;
+        while(fast!=null && fast.next!=null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        if(fast.next==null)
+        {
+            System.out.println(slow.data);
+        }
+    }
+
+    Node getNodeAtStartAndRemoveIt()
+    {
+        if(this.head==null)
+        {
+            return null;
+        }
+        Node firstNode = this.head;
+        this.head = this.head.next;
+        this.count--;
+
+        firstNode.next=null;
+        return firstNode;
+    }
+
+    public static SinglyLinkedList mergeLists(SinglyLinkedList firstList , SinglyLinkedList secondList)
+    {
+        SinglyLinkedList mergeList = new SinglyLinkedList();
+        if(firstList==null && secondList==null)
+        {
+            return null;
+        }
+        if(firstList==null)
+        {
+            return secondList;
+        }
+        if(secondList==null)
+        {
+            return firstList;
+        }
+        while (firstList.head !=null && secondList.head!=null) 
+        {
+            Node fistNode= null;
+            if(firstList.head.data < secondList.head.data)
+            {
+                fistNode=firstList.getNodeAtStartAndRemoveIt();
+                
+            }else{
+
+                fistNode=secondList.getNodeAtStartAndRemoveIt();
+            }
+            mergeList.insertAtEnd(fistNode);      
+        }
+        SinglyLinkedList unfinished =null;
+      if(firstList.head!=null)
+      {
+            unfinished=firstList;
+      }
+      else if(secondList.head!=null)
+      {
+        unfinished=secondList;
+      }
+      if(unfinished!=null)
+      {
+        while (unfinished.head!=null) 
+        {
+            Node newNode=unfinished.getNodeAtStartAndRemoveIt();
+            mergeList.insertAtEnd(newNode);
+        }
+      }
+      return mergeList;
+    }  
 }

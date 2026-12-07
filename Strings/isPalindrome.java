@@ -1,3 +1,4 @@
+package Strings;
 //Palindromel leetcode --125 -- valid palindrome
 //Approch 1: Reverse string 
 // class used :String Builder

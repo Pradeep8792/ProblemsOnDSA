@@ -1,3 +1,4 @@
+package Strings;
 public class StringBuilderAndBuffer {
     public static void Append()
     {

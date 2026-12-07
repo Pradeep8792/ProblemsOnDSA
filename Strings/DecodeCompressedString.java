@@ -1,3 +1,4 @@
+package Strings;
 //DEcode compressed String
 //input : a2b3c4
 // output: aabbbcccc
